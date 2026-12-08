@@ -17,5 +17,6 @@ A responsive salon website developed using HTML, CSS, JavaScript, PHP and MySQL.
 <img width="1920" height="1080" alt="Screenshot (563)" src="https://github.com/user-attachments/assets/bfd411d1-65c3-461d-b0f3-0c18b29bae21" />
 <img width="1920" height="1080" alt="Screenshot (564)" src="https://github.com/user-attachments/assets/47433660-2bae-4864-b73e-f5be0cbe167b" />
 <img width="1920" height="1080" alt="Screenshot (565)" src="https://github.com/user-attachments/assets/6e82665c-04a1-42e3-84f5-4cd357c04b65" />
-<img width="1920" height="1080" alt="Screenshot (566)" src="https://github.com/user-attachments/assets/e8af83da-2743-44ec-835c-07f78221b189" />
+<img width="1903" height="918" alt="Screenshot 2026-12-08 132144" src="https://github.com/user-attachments/assets/c3fe92a8-f8f3-4a02-bce6-a14fdbdf114c" />
+
 
