@@ -1,5 +1,6 @@
 # Glamora-salon
 A responsive salon website developed using HTML, CSS, JavaScript, PHP and MySQL.
+https://glamorasalooon.netlify.app/
 
 <img width="1920" height="1080" alt="Screenshot (550)" src="https://github.com/user-attachments/assets/a791445c-3773-4950-99a2-be925fd4581f" />
 <img width="1920" height="1080" alt="Screenshot (551)" src="https://github.com/user-attachments/assets/b34e724c-e917-490a-b6ab-f37fd0877883" />
