@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Salon Gallery</title>
+
+<style>
+
+/* RESET */
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#fff0f5;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 50px;
+background:#c2185b;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+color:white;
+font-size:20px;
+font-weight:bold;
+}
+
+.logo-img{
+width:40px;
+height:40px;
+object-fit:contain;
+border-radius:50%;
+}
+
+.nav-links{
+list-style:none;
+display:flex;
+gap:25px;
+margin:0;
+padding:0;
+}
+
+.nav-links li{
+position:relative;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-size:15px;
+font-weight:500;
+transition:0.3s;
+}
+
+/* UNDERLINE HOVER */
+.nav-links li::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:0%;
+height:2px;
+background:white;
+transition:0.3s;
+}
+
+.nav-links li:hover::after{
+width:100%;
+}
+
+/* HEADER */
+header{
+background:#c2185b;
+color:white;
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+/* SECTION */
+.section{
+padding:40px;
+text-align:center;
+}
+
+.section h2{
+color:#c2185b;
+margin-bottom:10px;
+}
+
+.section p{
+color:#555;
+max-width:800px;
+margin:auto;
+margin-bottom:30px;
+}
+
+/* GALLERY GRID */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+padding:0 20px;
+}
+
+.gallery img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img src="logo.png" class="logo-img">
+        <span>Glamora Salon</span>
+    </div>
+   
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="appointment.html">Appointment</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="index.html#history">History</a></li>
+        <li><a href="academy.html">Academy</a></li>
+    </ul>
+</nav>
+
+<!-- SALON INTERIOR -->
+<div class="section">
+<h2>Salon Interior</h2>
+<p>Our salon offers a luxurious and relaxing environment where beauty meets comfort. Designed with elegance and modern aesthetics, our space ensures a premium experience for every client.</p>
+<div class="gallery">
+<img src="https://i.pinimg.com/736x/5f/f9/62/5ff962c0017c5044bc06de8e0d3590a6.jpg">
+<img src="https://i.pinimg.com/736x/d9/e4/46/d9e446b6b563a2acfa8f393670db15ce.jpg">
+<img src="https://i.pinimg.com/736x/47/24/f2/4724f2876b9bc9441044eea50c8c020f.jpg">
+<img src="https://i.pinimg.com/1200x/84/5c/1b/845c1b54185da3e66b4aedc484ee3b5c.jpg">
+</div>
+</div>
+
+<!-- HAIR STYLING -->
+<div class="section">
+<h2>Hair Styling</h2>
+<p>From trendy cuts to professional styling, our experts create looks that enhance your personality. We use top-quality products to give your hair the care it deserves.</p>
+
+<div class="gallery">
+<img src="https://i.pinimg.com/736x/85/0b/d9/850bd96dc5636d9d3e7ab7e43810e2ab.jpg">
+<img src="https://i.pinimg.com/736x/a0/6b/f4/a06bf4041c5c5e91f953de336d53e6fb.jpg">
+<img src="https://i.pinimg.com/1200x/b4/0d/de/b40dded2332276a7b88baba12c1c5a98.jpg">
+<img src="https://i.pinimg.com/736x/58/80/7e/58807ef455e3cf79c54ab33756a50f91.jpg">
+<img src="https://i.pinimg.com/736x/72/c2/d6/72c2d63c046ab4d12d8e5852ee0614c4.jpg">
+<img src="https://images.pexels.com/photos/3993311/pexels-photo-3993311.jpeg">
+</div>
+</div>
+
+<!-- MAKEUP -->
+<div class="section">
+<h2>Professional Makeup</h2>
+<p>Our makeup artists specialize in bridal and party makeup, creating flawless looks for every occasion. We ensure long-lasting and stunning results.</p>
+<div class="gallery">
+
+<img src="https://i.pinimg.com/736x/a6/b0/59/a6b0597e2d5518cdfdbdda693061852d.jpg">
+<img src="https://i.pinimg.com/1200x/6e/8a/c7/6e8ac7416eac2dd0b282f84cd0f12cc3.jpg">
+<img src="https://images.pexels.com/photos/2681751/pexels-photo-2681751.jpeg">
+<img src="https://i.pinimg.com/736x/c7/f8/78/c7f878bfaf73aa332b10b64924977493.jpg">
+<img src="https://i.pinimg.com/736x/10/7c/94/107c94dc86042449733e0c914c7b66a5.jpg">
+<img src="https://i.pinimg.com/736x/ad/8e/bf/ad8ebf27e68fa331baecb472fa3493b6.jpg">
+</div>
+</div>
+
+<!-- NAILS -->
+<div class="section">
+<h2>Nail Art</h2>
+<p>We provide stylish and creative nail art designs including gel nails, extensions, and custom art. Your nails will look trendy and elegant.</p>
+<div class="gallery">
+
+<img src="https://i.pinimg.com/1200x/0c/ac/ff/0cacff73951153a4c628ff92f8993c54.jpg">
+<img src="https://i.pinimg.com/1200x/6f/de/64/6fde6414d45a38e05fc3f3e06b80295d.jpg">
+<img src="https://i.pinimg.com/736x/af/3c/15/af3c1533182f27d8282feb788f7dcfd0.jpg">
+<img src="https://i.pinimg.com/736x/ff/1c/89/ff1c89dbdd45c5bd3d51136db5526cb3.jpg">
+<img src="https://i.pinimg.com/736x/42/d5/8d/42d58db5e7e10fd57ad749ec39723903.jpg">
+<img src="https://i.pinimg.com/736x/c9/68/fb/c968fbbec1d087e79b0f172d94e90569.jpg">
+<img src="https://i.pinimg.com/1200x/e4/6c/7d/e46c7d71d8de8ae7b2a2bc7daa8de654.jpg">
+<img src="https://i.pinimg.com/1200x/8e/fb/a1/8efba191608eccb76e61d98583226e30.jpg">
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glamora Salon Login</title>
+
+<!-- Premium Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffe4ec,#fff);
+}
+
+.container{
+    display:flex;
+    width:850px;
+    height:520px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* LEFT SIDE */
+.left{
+    width:50%;
+    background:#ff4d88;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    text-align:center;
+}
+
+.logo{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    padding:12px;
+    margin-bottom:15px;
+    background:white;
+}
+
+.left h1{
+    font-family:'Playfair Display',serif;
+}
+
+/* RIGHT SIDE */
+.right{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.form-box{
+    width:80%;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#ff4d88;
+    font-family:'Playfair Display',serif;
+}
+
+/* INPUT WITH ICON */
+.input-box{
+    position:relative;
+    margin-bottom:15px;
+}
+
+.input-box i{
+    position:absolute;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#aaa;
+}
+
+input{
+    width:100%;
+    padding:12px 12px 12px 40px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#ff4d88;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:500;
+}
+
+button:hover{
+    background:#e63e75;
+}
+
+.extra{
+    text-align:center;
+    margin-top:10px;
+}
+
+a{
+    color:#ff4d88;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="left">
+        <img src="logo.png" class="logo">
+        <h1>Glamora Salon</h1>
+        <p>Glow with confidence ✨</p>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+        <div class="form-box">
+            <h2>Login</h2>
+<form id="loginForm" method="POST">
+
+    <div class="input-box">
+        <i class="fa fa-envelope"></i>
+        <input type="text" id="emailOrPhone" name="emailOrPhone" placeholder="Email or Phone Number" required>
+    </div>
+
+    <div class="input-box">
+        <i class="fa fa-lock"></i>
+        <input type="password" id="password" name="password" placeholder="Password" required>
+
+        <i class="fa fa-eye" id="togglePass" 
+           onclick="togglePassword()" 
+           style="right:12px; left:auto; cursor:pointer;"></i>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <div class="extra">
+        <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+    </div>
+
+</form>
+            
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let formData = new FormData(this);
+
+    fetch("login.php", {
+        method: "POST",
+        body: formData,
+        credentials: "same-origin"
+    })
+    .then(res => res.text())
+    .then(data => {
+        data = data.trim();   // 🔥 IMPORTANT FIX
+
+        if(data === "success"){
+            alert("Login Successful 💖");
+            window.location.href = "index.html";
+        }
+        else if(data === "wrong_password"){
+            alert("Wrong Password ❌");
+        }
+        else{
+            alert("User not found ❌");
+        }
+    });
+});
+</script>
+
+<script>
+function togglePassword(){
+    let pass = document.getElementById("password");
+    let icon = document.getElementById("togglePass");
+
+    if(pass.type === "password"){
+        pass.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        pass.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+</script>
+
+
+</body>
+</html>

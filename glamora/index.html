@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Glamora Salon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<!-- Premium Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+background:#fffafc;
+color:#2c2c2c;
+font-family:'Poppins',sans-serif;
+}
+
+/* HEADER */
+header{
+background:linear-gradient(135deg,#c2185b,#d81b60);
+padding:18px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.logo-box{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo-box img{
+width:65px;
+background:#fff;
+padding:6px;
+border-radius:50%;
+}
+
+header h1{
+color:#fff;
+font-family:'Playfair Display',serif;
+font-size:26px;
+letter-spacing:1px;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+margin:0 15px;
+font-size:14px;
+font-weight:500;
+position:relative;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+width:0;
+height:2px;
+background:#f8bbd0;
+left:0;
+bottom:-5px;
+transition:0.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* HERO */
+.hero{
+height:90vh;
+display:flex;
+align-items:center;
+padding-left:60px;
+background:
+linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+url("https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9") center/cover no-repeat;
+color:#fff;
+}
+
+.hero-content{
+max-width:520px;
+}
+
+.hero h2{
+font-family:'Playfair Display',serif;
+font-size:48px;
+}
+
+.hero span{
+color:#f8bbd0;
+}
+
+.hero p{
+margin:15px 0;
+font-size:17px;
+line-height:1.7;
+}
+
+/* BUTTON */
+.btn{
+display:inline-block;
+padding:12px 30px;
+background:linear-gradient(135deg,#d81b60,#c2185b);
+color:#fff;
+border-radius:30px;
+font-weight:600;
+text-decoration:none;
+box-shadow:0 8px 25px rgba(216,27,96,0.35);
+transition:0.3s;
+}
+
+.btn:hover{
+background:#fff;
+color:#c2185b;
+transform:translateY(-2px);
+}
+
+/* SERVICES */
+.services{
+padding:80px 40px;
+text-align:center;
+}
+
+.services h2{
+font-family:'Playfair Display',serif;
+font-size:34px;
+color:#c2185b;
+margin-bottom:45px;
+}
+
+.service-box{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.service{
+width:260px;
+padding:30px 25px;
+background:#fff;
+border-radius:16px;
+border-top:4px solid #d81b60;
+box-shadow:0 8px 25px rgba(0,0,0,0.12);
+transition:0.4s;
+}
+
+.service img{
+width:60px;
+height:60px;
+margin-bottom:12px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.service:hover{transform:translateY(-12px);}
+.service h3{color:#c2185b;margin-bottom:10px;}
+
+.service:hover{
+transform:translateY(-12px);
+box-shadow:0 18px 40px rgba(0,0,0,0.18);
+}
+
+.service h3{
+color:#c2185b;
+margin-bottom:10px;
+}
+
+/* WHY */
+.why{
+background:#fdf0f6;
+padding:80px 40px;
+text-align:center;
+}
+
+.why h2{
+font-family:'Playfair Display',serif;
+font-size:34px;
+color:#c2185b;
+margin-bottom:40px;
+}
+
+.why-box{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.why-item{
+background:#fff;
+padding:28px;
+width:220px;
+border-radius:16px;
+box-shadow:0 8px 25px rgba(0,0,0,0.12);
+transition:0.3s;
+font-weight:500;
+}
+
+.why-item img{
+display:block;
+margin:0 auto 10px auto;
+width:50px;
+height:50px;
+object-fit:contain;
+}
+
+.why-item:hover{
+transform:scale(1.08);
+}
+
+/* GALLERY */
+.gallery{
+padding:80px 40px;
+text-align:center;
+}
+
+.gallery h2{
+font-family:'Playfair Display',serif;
+font-size:34px;
+color:#c2185b;
+margin-bottom:40px;
+}
+
+.gallery-images{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.gallery-images img{
+width:260px;
+height:200px;
+object-fit:cover;
+border-radius:18px;
+filter:brightness(95%);
+transition:0.4s;
+}
+
+.gallery-images img:hover{
+transform:scale(1.1);
+filter:brightness(105%);
+}
+
+/* HISTORY SECTION */
+.history{
+padding:80px 40px;
+background:#fff0f6;
+}
+
+.history h2{
+text-align:center;
+font-family:'Playfair Display',serif;
+font-size:34px;
+color:#c2185b;
+margin-bottom:50px;
+}
+
+.history-container{
+display:flex;
+gap:50px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+/* LEFT SIDE */
+.history-text{
+flex:1;
+min-width:300px;
+max-width:500px;
+}
+
+.history-text h3{
+color:#d81b60;
+margin-bottom:15px;
+}
+
+.history-text p{
+margin-bottom:15px;
+line-height:1.7;
+font-size:15px;
+}
+
+/* RIGHT SIDE */
+.reviews{
+flex:1;
+min-width:300px;
+max-width:400px;
+}
+
+.reviews h3{
+color:#d81b60;
+margin-bottom:20px;
+}
+
+.review-card{
+background:#fff;
+padding:18px;
+margin-bottom:15px;
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.review-card:hover{
+transform:translateY(-5px);
+box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.review-card p{
+font-size:14px;
+margin-bottom:8px;
+}
+
+.review-card h4{
+color:#c2185b;
+font-size:13px;
+}
+
+/* APPOINTMENT */
+.appointment{
+background:#ffe6f2;
+padding:80px 40px;
+text-align:center;
+}
+
+.appointment h2{
+font-family:'Playfair Display',serif;
+font-size:34px;
+color:#c2185b;
+margin-bottom:25px;
+}
+
+form{
+max-width:400px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input{
+padding:13px;
+border-radius:12px;
+border:1px solid #f8bbd0;
+font-size:14px;
+}
+
+input:focus{
+outline:none;
+border-color:#d81b60;
+box-shadow:0 0 8px rgba(216,27,96,0.3);
+}
+
+/* FOOTER */
+footer{
+background:#880e4f;
+color:#fff;
+text-align:center;
+padding:30px 10px;
+font-size:14px;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:#fff;
+font-size:30px;
+width:55px;
+height:55px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+text-decoration:none;
+box-shadow:0 8px 25px rgba(0,0,0,0.4);
+transition:0.3s;
+z-index:1000;
+}
+
+.whatsapp-float:hover{
+transform:scale(1.12);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+header{
+flex-direction:column;
+}
+.hero{
+padding:30px;
+text-align:center;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919888XXXXXX?text=Hello%20Glamora%20Salon,%20I%20want%20to%20book%20an%20appointment" class="whatsapp-float" target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<header>
+<div class="logo-box">
+<img src="logo.png" alt="Glamora Salon Logo">
+<h1>Glamora Salon</h1>
+</div>
+<nav>
+<a href="#">Home</a>
+<a href="login.html">Login</a>
+<a href="#services">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="appointment.html?v=2">Appointment</a>
+<a href="contact.html">contact</a>
+<a href="#history">History</a>
+<a href="Academy.html">Academy</a>
+<a href="dashboard.html" style="display:none;" id="dashboardLink">Dashboard</a>
+<a href="#" onclick="logout()" style="display:none;" id="logoutLink">Logout</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h2>Welcome to <span>Glamora Salon</span></h2>
+<p>Get 20% Off on All Beauty Services. Professional Hair, Makeup, Skin Care & Nail Extension.</p>
+<a href="appointment.html" class="btn">Book Appointment</a>
+</div>
+</section>
+
+<section class="services" id="services">
+<h2>Our Services</h2>
+<div class="service-box">
+<div class="service">
+<h3>Hair Styling</h3>
+<img src="https://i.pinimg.com/1200x/50/ef/db/50efdbca6b40296fa884c6e5f44589db.jpg">
+<p>Hair Cut, Hair Spa, Color & Styling</p>
+</div>
+
+<div class="service">
+<h3>Makeup</h3>
+<img src ="https://i.pinimg.com/736x/73/8a/a9/738aa9dfbd988dfb64fa28eb9efab1eb.jpg">
+<p>Bridal & Party Makeup & Nail Extension</p>
+</div>
+
+<div class="service">
+<h3>Facial</h3>
+<img src= "https://i.pinimg.com/1200x/22/fe/1b/22fe1b81aa52f4f60b68b5c1604730a8.jpg">
+<p>Skin Care & Spa</p>
+</div>
+</div>
+</section>
+
+<section class="why">
+<h2>Why Choose Us?</h2>
+<div class="why-box">
+<div class="why-item">
+<img src ="https://i.pinimg.com/736x/69/28/33/692833143b83f87f41a0cc75f033cefc.jpg">
+Experienced Staff</div>
+<div class="why-item">
+<img src ="https://i.pinimg.com/736x/8d/6c/cb/8d6ccb18bdd16a79a327e0933e65bf18.jpg">
+Quality Products</div>
+<div class="why-item">
+<img src ="https://i.pinimg.com/1200x/0a/12/04/0a12043860879c6b9511325979ede9f9.jpg">
+Relaxing Ambience</div>
+<div class="why-item">
+<img src="https://i.pinimg.com/1200x/7e/db/53/7edb5317b1fe6d2211b86dba866aeac5.jpg">
+Affordable Prices</div>
+</div>
+</section>
+
+<section class="history" id="history">
+<h2>Our Journey & Customer Love ❤️</h2>
+
+<div class="history-container">
+
+<!-- LEFT: HISTORY -->
+<div class="history-text">
+<h3>Our Story</h3>
+
+<p>
+Founded in 2018, Glamora Salon started as a small beauty studio with a big dream — 
+to bring luxury beauty services within everyone’s reach. From just a few chairs and 
+basic services, we focused on quality, hygiene, and customer satisfaction.
+</p>
+
+<p>
+Over the years, we expanded our services into bridal makeup, skincare treatments, 
+hair transformations, and nail art. Our expert professionals continuously upgrade 
+their skills to stay updated with the latest trends in beauty and fashion.
+</p>
+
+<p>
+Today, Glamora Salon proudly serves hundreds of happy clients every month. 
+We believe beauty is not just about looks, but confidence — and that’s what we deliver.
+</p>
+
+<p>
+With modern interiors, premium products, and personalized care, we aim to give every 
+client a relaxing and luxurious experience they’ll never forget.
+</p>
+</div>
+
+<!-- RIGHT: REVIEWS -->
+<div class="reviews">
+<h3>What Our Customers Say</h3>
+
+<div class="review-card">
+<p>"Amazing service! Staff is very friendly and professional. Loved my haircut!"</p>
+<h4>- Priya Sharma ⭐⭐⭐⭐⭐</h4>
+</div>
+
+<div class="review-card">
+<p>"Best salon experience ever! Makeup was perfect for my wedding."</p>
+<h4>- Anjali Verma ⭐⭐⭐⭐⭐</h4>
+</div>
+
+<div class="review-card">
+<p>"Very clean and hygienic place. Highly recommended!"</p>
+<h4>- Neha Gupta ⭐⭐⭐⭐☆</h4>
+</div>
+
+<div class="review-card">
+<p>"Affordable prices with premium quality service. Totally worth it!"</p>
+<h4>- Riya Kapoor ⭐⭐⭐⭐⭐</h4>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>📍 437 Beauty Street, City</p>
+<p>📞 +91 9888XXXXXX | ✉ glamorasalon@gmail.com</p>
+<p>© 2026 Glamora Salon</p>
+</footer>
+
+<script>
+fetch("check_login.php", {
+    credentials: "same-origin"
+})
+.then(res => res.text())
+.then(status => {
+
+    let loginBtn = document.querySelector('a[href="login.html"]');
+    let logoutBtn = document.getElementById("logoutLink");
+    let dashboardBtn = document.getElementById("dashboardLink");
+
+    if(status === "logged_in"){
+        if(loginBtn) loginBtn.style.display = "none";
+        if(logoutBtn) logoutBtn.style.display = "inline-block";
+        if(dashboardBtn) dashboardBtn.style.display = "inline-block";
+    } else {
+        if(loginBtn) loginBtn.style.display = "inline-block";
+        if(logoutBtn) logoutBtn.style.display = "none";
+        if(dashboardBtn) dashboardBtn.style.display = "none";
+    }
+});
+// LOGOUT FUNCTION
+function logout(){
+    fetch("logout.php")
+    .then(() => {
+        window.location.href = "index.html";
+    });
+}
+</script>
+
+</body>
+</html>

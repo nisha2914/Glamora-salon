@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile - Glamora Salon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#fff0f6;
+}
+
+/* HEADER (SAME AS HOMEPAGE) */
+header{
+background:linear-gradient(135deg,#c2185b,#d81b60);
+padding:18px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.logo-box{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo-box img{
+width:65px;
+background:#fff;
+padding:6px;
+border-radius:50%;
+}
+
+header h1{
+color:#fff;
+font-family:'Playfair Display',serif;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+margin:0 15px;
+font-size:14px;
+position:relative;
+font-weight:500;
+}
+
+/* UNDERLINE EFFECT */
+nav a::after{
+content:'';
+position:absolute;
+width:0;
+height:2px;
+background:#f8bbd0;
+left:0;
+bottom:-5px;
+transition:0.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* MAIN */
+.container{
+padding:40px;
+}
+
+.title{
+font-size:32px;
+color:#c2185b;
+margin-bottom:30px;
+}
+
+/* CARDS */
+.card{
+background:white;
+padding:25px;
+border-radius:18px;
+margin-bottom:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h3{
+color:#c2185b;
+margin-bottom:10px;
+}
+
+/* STATS */
+.stats{
+display:flex;
+gap:20px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.stat{
+flex:1;
+min-width:200px;
+background:#c2185b;
+color:white;
+padding:20px;
+border-radius:15px;
+text-align:center;
+}
+
+.stat h2{
+margin:0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="logo-box">
+<img src="logo.png">
+<h1>Glamora Salon</h1>
+</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="index.html#services">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="appointment.html">Appointment</a>
+<a href="contact.html">Contact</a>
+<a href="index.html#history">History</a>
+<a href="Academy.html">Academy</a>
+
+</nav>
+
+</header>
+
+<!-- MAIN -->
+<div class="container">
+
+<h1 class="title">Profile</h1>
+
+<div class="card">
+<h3><i class="fa fa-user"></i> User Info</h3>
+<p id="userInfo">Loading...</p>
+</div>
+
+<div class="card">
+<h3><i class="fa fa-calendar"></i> Booking Details</h3>
+<p id="bookingInfo">No bookings yet</p>
+</div>
+
+<div class="card">
+<h3><i class="fa fa-graduation-cap"></i> Enrollments</h3>
+<p id="enrollInfo">No enrollments yet</p>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+
+<div class="stat">
+<h2 id="totalBookings">0</h2>
+<p>Total Bookings</p>
+</div>
+
+<div class="stat">
+<h2 id="totalEnroll">0</h2>
+<p>Total Enrollments</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+function logout(){
+    fetch("logout.php")
+    .then(() => {
+        window.location.href = "login.html";
+    });
+}
+</script>
+
+<script>
+// FETCH PROFILE DATA
+fetch("get_dashboard.php", {
+    credentials: "same-origin"
+})
+.then(res => res.json())
+.then(data => {
+
+    if(data.error){
+        alert("Please login first ❌");
+        window.location.href = "login.html";
+        return;
+    }
+
+    document.getElementById("userInfo").innerHTML =
+        "Name: " + data.name + "<br>Email: " + data.email + "<br>Phone: " + data.phone;
+
+    document.getElementById("bookingInfo").innerHTML = data.bookings;
+    document.getElementById("enrollInfo").innerHTML = data.enrollments;
+
+    document.getElementById("totalBookings").innerText = data.totalBookings;
+    document.getElementById("totalEnroll").innerText = data.totalEnroll;
+
+})
+.catch(err => {
+    console.error("Error:", err);
+});
+</script>
+
+</body>
+</html>

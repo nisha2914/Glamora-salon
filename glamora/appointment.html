@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Appointment - Glamora Salon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 60px;
+background:#d81b60; /* same pink */
+z-index:1000;
+}
+
+/* LEFT */
+
+.nav-left{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo-img{
+height:40px;
+width:40px;
+border-radius:50%;   /* 👈 circle banata hai */
+object-fit:cover;    /* image stretch nahi hogi */
+border:2px solid white; /* optional: nice white border */
+}
+
+.brand{
+color:white; /* Glamora Salon white */
+font-size:20px;
+font-weight:600;
+}
+
+/* RIGHT */
+
+.nav-links{
+list-style:none;
+display:flex;
+gap:25px;
+margin:0;
+padding:0;
+}
+
+.nav-links li{
+list-style:none;
+}
+
+/* LINKS */
+
+.nav-links a{
+color:white;
+text-decoration:none;
+position:relative;
+}
+
+/* ✨ UNDERLINE EFFECT */
+
+.nav-links a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-5px;
+width:0%;
+height:2px;
+background:white;
+transition:0.3s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+/* ANIMATED BACKGROUND */
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: linear-gradient(-45deg, #ffe6f2, #ffd6e7, #fff0f6, #ffe4ec);
+background-size: 400% 400%;
+animation: gradientBG 8s ease infinite;
+}
+
+@keyframes gradientBG {
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* FORM BOX */
+
+form{
+background:#fff;
+padding:35px;
+border-radius:15px;
+width:360px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+display:flex;
+flex-direction:column;
+gap:12px;
+animation: popup 0.5s ease;
+}
+
+@keyframes popup{
+from{transform:scale(0.7); opacity:0;}
+to{transform:scale(1); opacity:1;}
+}
+
+h2{
+text-align:center;
+color:#c2185b;
+}
+
+/* INPUTS */
+
+input,select{
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+/* BUTTON */
+
+button{
+padding:12px;
+background:#d81b60;
+color:white;
+border:none;
+border-radius:25px;
+cursor:pointer;
+}
+
+button:hover{
+background:#c2185b;
+}
+
+/* BACK LINK */
+
+.back{
+text-align:center;
+margin-top:8px;
+text-decoration:none;
+color:#c2185b;
+}
+
+/* ✅ POPUP */
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:#fff;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+text-align:center;
+transition:0.3s;
+}
+
+.popup.active{
+transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h3{
+color:#c2185b;
+}
+
+.popup button{
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left">
+        <img src="logo.png" class="logo-img">
+        <span class="brand">Glamora Salon</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="appointment.html">Appointment</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="index.html#history">History</a></li>
+        <li><a href="academy.html">Academy</a></li>
+    </ul>
+
+</nav>
+
+
+<form id="appointmentForm" action="book.php" method="POST">
+
+<h2>Book Your Appointment 💖</h2>
+
+<input type="text" id="name" name="name" placeholder="Your Name" required>
+
+<input type="email" id="email" name="email" placeholder="Your Email" required>
+
+<input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required>
+
+<select name="service" id="service" onchange="updateSubServices()" required>
+<option value="">Select Service</option>
+<option value="hair">Hair Styling</option>
+<option value="makeup"> Makeup</option>
+<option value="facial">Facial Treatment</option>
+<option value="nails">Nail Extension</option>
+</select>
+
+<select name="subservice" id="subservice" required>
+<option value="">Select Sub Service</option>
+</select>
+
+<input type="date" name="date" required>
+<input type="time" name="time" required>
+
+<button type="submit">Book Appointment</button>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+</form>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<h3>✅ Appointment Booked!</h3>
+<p id="popupText"></p>
+<button onclick="closePopup()">OK</button>
+</div>
+
+<script>
+
+function updateSubServices(){
+
+let service = document.getElementById("service").value;
+let sub = document.getElementById("subservice");
+
+sub.innerHTML = "";
+
+if(service == "hair"){
+sub.innerHTML = `
+<option value="Hair Cut - ₹800">Hair Cut - ₹800</option>
+<option value="Hair Spa - ₹1500">Hair Spa - ₹1500</option>
+<option value="Hair Coloring - ₹4000">Hair Coloring - ₹4000</option>
+<option value="Hair Straightening - ₹2500">Hair Straightening - ₹2500</option>
+`;
+}
+
+else if(service == "makeup"){
+sub.innerHTML = `
+<option value="Bridal Makeup - ₹80000">Bridal Makeup - ₹80000</option>
+<option value="Party Makeup - ₹40000">Party Makeup - ₹40000</option>
+<option value="Engagement Makeup - ₹50000">Engagement Makeup - ₹50000</option>
+<option value="HD Makeup - ₹25000">HD Makeup - ₹25000</option>
+`;
+}
+
+else if(service == "facial"){
+sub.innerHTML = `
+<option value="Fruit Facial - ₹1000">Fruit Facial - ₹1000</option>
+<option value="Gold Facial - ₹1500">Gold Facial - ₹1500</option>
+<option value="Diamond Facial - ₹2500">Diamond Facial - ₹2500</option>
+<option value="Cleanup - ₹1500">Cleanup - ₹1500</option>
+`;
+}
+
+else if(service == "nails"){
+sub.innerHTML = `
+<option value="Gel Nails - ₹1000">Gel Nails - ₹1000</option>
+<option value="Acrylic Nails - ₹1500">Acrylic Nails - ₹1500</option>
+<option value="Nail Art - ₹800">Nail Art - ₹800</option>
+<option value="Nail Extension - ₹2000">Nail Extension - ₹2000</option>
+`;
+}
+}
+
+function closePopup(){
+document.getElementById("popup").classList.remove("active");
+}
+
+            document.getElementById("appointmentForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let form = this;
+    let formData = new FormData(form);
+
+    fetch("book.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+
+        if(data.trim() === "success"){
+
+            // popup show
+            document.getElementById("popup").classList.add("active");
+
+            document.getElementById("popupText").innerText =
+                "Your appointment has been successfully booked 💖";
+
+            // reset form
+            form.reset();
+
+            document.getElementById("subservice").innerHTML =
+                '<option value="">Select Sub Service</option>';
+        } else {
+            alert("Error saving appointment");
+        }
+    })
+    .catch(() => {
+        alert("Server error");
+    });
+});
+</script>
+
+</body>
+</html>

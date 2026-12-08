@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glamora Salon Signup</title>
+
+<!-- Premium Fonts -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffe4ec,#fff);
+}
+
+.container{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    color:#ff4d88;
+    margin-bottom:20px;
+    font-family:'Playfair Display',serif;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#ff4d88;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e63e75;
+}
+
+.extra{
+    text-align:center;
+    margin-top:10px;
+}
+
+a{
+    color:#ff4d88;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Create Account</h2>
+
+            <form id="signupForm" method="POST">
+           <input type="text" id="name" name="name" placeholder="Full Name" required>
+        <input type="email" id="email" name="email" placeholder="Email" required>
+
+        <!-- NEW PHONE FIELD -->
+        <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
+<div style="position:relative;">
+    <input type="password" id="password" name="password" placeholder="Password" required>
+
+    <i class="fa fa-eye" id="togglePassSignup"
+       onclick="togglePasswordSignup()"
+       style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer;"></i>
+</div>
+        <button type="submit">Sign Up</button>
+
+        <div class="extra">
+            <p>Already have an account? <a href="login.html">Login</a></p>
+        </div>
+    </form>
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let formData = new FormData(this);
+
+    fetch("signup.php", {
+        method: "POST",
+        body: formData,
+        credentials: "same-origin"
+    })
+    .then(res => res.text())
+    .then(data => {
+        data = data.trim();   // ✅ FIX
+
+        if(data === "success"){
+            alert("Signup Successful 🎉");
+            window.location.href = "index.html";
+        }
+        else if(data === "exists"){
+            alert("User already exists ⚠️");
+        }
+        else{
+            alert("Error ❌");
+        }
+    });
+});
+</script>
+<script>
+function togglePasswordSignup(){
+    let pass = document.getElementById("password");
+    let icon = document.getElementById("togglePassSignup");
+
+    if(pass.type === "password"){
+        pass.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        pass.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+</script>
+
+</body>
+</html>
